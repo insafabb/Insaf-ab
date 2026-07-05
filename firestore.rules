@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper to check if user is signed in
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Helper to check if user is owner of document by userId field
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    match /saved_chats/{chatId} {
+      allow read, delete: if isSignedIn() && isOwner(resource.data.userId);
+      allow create, update: if isSignedIn() && isOwner(request.resource.data.userId);
+    }
+
+    match /consultations/{consultationId} {
+      allow read: if isSignedIn() && isOwner(resource.data.userId);
+      allow create, update: if isSignedIn() && isOwner(request.resource.data.userId);
+    }
+
+    match /user_progress/{userId} {
+      allow read, write: if isSignedIn() && request.auth.uid == userId;
+    }
+  }
+}

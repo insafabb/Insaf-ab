@@ -1,0 +1,6 @@
+{
+  "name": "Insaf-AB",
+  "description": "Professional Indian legal assistance platform providing educational legal guidance, document templates, lawyer directories, and Google Docs exporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
